@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>점검 요청 목록</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo">🌐 시설·장비 점검 요청 관리 시스템</div>
+    <div class="nav-menu">
+        <a href="/admin/requests">요청 목록</a>
+        <a href="/admin/dashboard">통계</a>
+    </div>
+</div>
+
+<div class="container">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+            <div class="page-title">점검 요청 목록</div>
+            <div class="page-desc">등록된 점검 요청 목록을 확인하세요.</div>
+        </div>
+        <a class="btn btn-primary" href="/web/requests/new">새 요청 등록</a>
+    </div>
+
+    <div class="card">
+        <table class="table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>제목</th>
+                <th>요청자</th>
+                <th>위치</th>
+                <th>분류</th>
+                <th>우선순위</th>
+                <th>상태</th>
+                <th>관리</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            {% for req in requests %}
+            <tr>
+                <td>{{ req.id }}</td>
+                <td>{{ req.title }}</td>
+                <td>{{ req.requester }}</td>
+                <td>{{ req.location }}</td>
+                <td>{{ req.category }}</td>
+                <td>{{ req.priority }}</td>
+                <td>
+                    {% if req.status == "완료" %}
+                    <span class="badge badge-green">{{ req.status }}</span>
+                    {% elif req.status == "처리중" %}
+                    <span class="badge badge-orange">{{ req.status }}</span>
+                    {% else %}
+                    <span class="badge badge-blue">{{ req.status }}</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a class="btn btn-primary" href="/web/requests/{{ req.id }}">상세</a>
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

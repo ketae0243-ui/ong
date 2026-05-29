@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>점검 요청 등록</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo">🌐 시설·장비 점검 요청 관리 시스템</div>
+    <div class="nav-menu">
+        <a href="/web/requests">요청 목록</a>
+        <a href="/web/requests/new">요청 등록</a>
+        <a href="/web/dashboard">통계</a>
+        <a href="#">관리</a>
+    </div>
+</div>
+
+<div class="container">
+    <div class="page-title">점검 요청 등록</div>
+    <div class="page-desc">시설·장비의 점검이 필요한 내용을 등록해주세요.</div>
+
+    <div class="card">
+        <form method="post" action="/web/requests/new">
+            <div class="form-group">
+                <label>요청자</label>
+                <input class="form-control" type="text" name="requester" required>
+            </div>
+
+            <div class="form-group">
+                <label>위치</label>
+                <input class="form-control" type="text" name="location" required>
+            </div>
+
+            <div class="form-group">
+                <label>분류</label>
+                <select class="form-control" name="category">
+                    <option>프린터</option>
+                    <option>냉난방</option>
+                    <option>회의실 장비</option>
+                    <option>네트워크</option>
+                    <option>기타</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>제목</label>
+                <input class="form-control" type="text" name="title" required>
+            </div>
+
+            <div class="form-group">
+                <label>설명</label>
+                <textarea class="form-control" name="description" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>우선순위</label>
+                <select class="form-control" name="priority">
+                    <option>낮음</option>
+                    <option selected>보통</option>
+                    <option>높음</option>
+                </select>
+            </div>
+
+            <div class="actions">
+                <a class="btn btn-secondary" href="/web/requests">취소</a>
+                <button class="btn btn-primary" type="submit">등록하기</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

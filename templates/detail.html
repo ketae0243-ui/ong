@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>요청 상세 정보</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo">🌐 시설·장비 점검 요청 관리 시스템</div>
+    <div class="nav-menu">
+        <a href="/admin/requests">요청 목록</a>
+        <a href="/admin/dashboard">통계</a>
+    </div>
+</div>
+
+<div class="container">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+            <div class="page-title">요청 상세 정보</div>
+            <div class="page-desc">요청 정보를 확인하고 상태를 변경할 수 있습니다.</div>
+        </div>
+        <a class="btn btn-secondary" href="/web/requests">← 목록으로</a>
+    </div>
+
+    <div style="display:grid; grid-template-columns: 2fr 1fr; gap:24px;">
+        <div class="card">
+            <p><b>ID</b> : {{ req.id }}</p>
+            <p><b>제목</b> : {{ req.title }}</p>
+            <p><b>요청자</b> : {{ req.requester }}</p>
+            <p><b>위치</b> : {{ req.location }}</p>
+            <p><b>분류</b> : {{ req.category }}</p>
+            <p><b>우선순위</b> : {{ req.priority }}</p>
+            <p><b>상태</b> : {{ req.status }}</p>
+            <p><b>요청일</b> : {{ req.created_at }}</p>
+            <p><b>담당자</b> : {{ req.assignee }}</p>
+            <p><b>설명</b></p>
+            <p>{{ req.description }}</p>
+
+            <form method="post" action="/web/requests/{{ req.id }}/delete">
+                <button class="btn btn-danger" type="submit">삭제</button>
+            </form>
+        </div>
+
+        <div>
+            <div class="card" style="margin-bottom:20px;">
+                <h3>상태 변경</h3>
+                <form method="post" action="/web/requests/{{ req.id }}/status">
+                    <select class="form-control" name="status">
+                        <option>접수됨</option>
+                        <option>확인중</option>
+                        <option>처리중</option>
+                        <option>완료</option>
+                        <option>취소</option>
+                    </select>
+                    <br>
+                    <button class="btn btn-primary" type="submit">변경하기</button>
+                </form>
+            </div>
+            <div class="card" style="margin-bottom:20px;">
+                <h3>우선순위 지정</h3>
+                <form method="post" action="/admin/requests/{{ req.id }}/priority">
+                    <select class="form-control" name="priority">
+                        <option>미지정</option>
+                        <option>낮음</option>
+                        <option>보통</option>
+                        <option>높음</option>
+                        <option>긴급</option>
+                    </select>
+                    <br>
+                    <button class="btn btn-primary" type="submit">지정하기</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h3>담당자 지정</h3>
+                <form method="post" action="/web/requests/{{ req.id }}/assignee">
+                    <select class="form-control" name="assignee">
+                        <option>온대리</option>
+                        <option>김담당</option>
+                        <option>이기사</option>
+                        <option>박관리자</option>
+                    </select>
+                    <br>
+                    <button class="btn btn-primary" type="submit">지정하기</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
